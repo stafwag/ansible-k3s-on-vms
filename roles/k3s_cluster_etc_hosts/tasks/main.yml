@@ -1,32 +1,39 @@
 - name: DEBUG show k3s-cluster group
-  debug:
+  ansible.builtin.debug:
     var:
       groups["k3s_cluster"]
+  tags:
+    - never
+    - debug
 
 - name: Create _k3s_cluster_nodes
-  set_fact:
+  ansible.builtin.set_fact:
     _k3s_cluster_nodes:
       "{{ groups['k3s_cluster'] }}"
-  
+
 - name: DEBUG show k3s-cluster_nodes
-  debug:
+  ansible.builtin.debug:
     var:
       _k3s_cluster_nodes
+  tags:
+    - never
+    - debug
 
 - name: Create _etc_hosts_hosts
   ansible.builtin.set_fact:
     _etc_hosts_hosts:
-      "{{ _etc_hosts_hosts | default([]) + [ { 'name': item , 'ip': hostvars[item]['ansible_facts']['default_ipv4']['address']}] }}"
+      - "{{ _etc_hosts_hosts | default([]) + [{'name': item, 'ip': hostvars[item]['ansible_facts']['default_ipv4']['address']}] }}"
+
   loop: "{{  _k3s_cluster_nodes }}"
   run_once: true
 
 - name: DEBUG show
-  debug:
+  ansible.builtin.debug:
     var:
       _etc_hosts_hosts
 
 - name: Configure /etc/hosts
-  include_role:
+  ansible.builtin.include_role:
     name: stafwag.etc_hosts
   vars:
     etc_hosts:
