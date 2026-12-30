@@ -22,8 +22,7 @@
 - name: Create _etc_hosts_hosts
   ansible.builtin.set_fact:
     _etc_hosts_hosts:
-      - "{{ _etc_hosts_hosts | default([]) + [{'name': item, 'ip': hostvars[item]['ansible_facts']['default_ipv4']['address']}] }}"
-
+      "{{ _etc_hosts_hosts | default([]) + [{'name': item, 'ip': hostvars[item]['ansible_facts']['default_ipv4']['address']}] }}"
   loop: "{{  _k3s_cluster_nodes }}"
   run_once: true
 
