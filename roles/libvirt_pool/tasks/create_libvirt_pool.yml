@@ -1,8 +1,8 @@
 ---
-- name: Create dir vm_path 
+- name: Create dir vm_path
   file:
     path: '{{ vm_path }}'
-    owner: root 
+    owner: root
     group: root
     mode: '755'
     state: directory
@@ -21,7 +21,7 @@
 - name: Create vm_path pool
   community.libvirt.virt_pool:
     command: define
-    name: k3s 
+    name: k3s
     xml: '{{ lookup("template", "dir_pool.j2") }}'
 
 - name: Activate the pool
