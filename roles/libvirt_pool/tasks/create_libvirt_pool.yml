@@ -1,6 +1,6 @@
 ---
 - name: Create dir vm_path
-  file:
+  ansible.builtin.file:
     path: '{{ vm_path }}'
     owner: root
     group: root
@@ -8,11 +8,11 @@
     state: directory
 
 - name: Create vm_path_pool_name
-  set_fact:
+  ansible.builtin.set_fact:
     vm_path_pool_name: '{{ vm_path | regex_replace("/*$", "") | basename }}'
 
 - name: Show vm_path_pool_name
-  debug:
+  ansible.builtin.debug:
     msg: 'DEBUG: {{ vm_path_pool_name }}'
   tags:
     - never
@@ -28,9 +28,9 @@
   community.libvirt.virt_pool:
     name: '{{ vm_path_pool_name }}'
     state: active
-    autostart: yes
+    autostart: true
 
 - name: Autostart the pool
   community.libvirt.virt_pool:
     name: '{{ vm_path_pool_name }}'
-    autostart: yes
+    autostart: true
