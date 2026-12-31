@@ -1,30 +1,30 @@
 ---
 # Get the required packages for the target GNU/Linux distribution
 - name: Set OS related variables
-  include_vars: '{{ os_vars }}'
+  ansible.builtin.include_vars: "{{ os_vars }}"
   with_first_found:
-    - '{{ ansible_distribution }}-{{ ansible_distribution_version}}.yml'
-    - '{{ ansible_distribution }}-{{ ansible_distribution_major_version}}.yml'
-    - '{{ ansible_distribution }}.yml'
-    - '{{ ansible_os_family }}-{{ ansible_pkg_mgr }}.yml'
-    - '{{ ansible_os_family }}.yml'
-    - '{{ ansible_os_family | replace ("/","_") | replace(" ","_") }}.yml'
+    - "{{ ansible_facts['distribution'] }}-{{ ansible_facts['distribution_version'] }}.yml"
+    - "{{ ansible_facts['distribution'] }}-{{ ansible_facts['distribution_major_version'] }}.yml"
+    - "{{ ansible_facts['distribution'] }}.yml"
+    - "{{ ansible_facts['os_family'] }}-{{ ansible_facts['pkg_mgr'] }}.yml"
+    - "{{ ansible_facts['os_family'] }}.yml"
+    - "{{ ansible_facts['os_family'] | replace('/', '_') | replace(' ', '_') }}.yml"
     - defaults.yml
   loop_control:
     loop_var: os_vars
 
 # Run the install play on the required roles
 - name: Run the install play on the dep roles
-  include_role:
-    name: '{{ item }}'
+  ansible.builtin.include_role:
+    name: "{{ item }}"
     tasks_from:
       install
   with_items:
-    '{{ required_roles_install }}'
+    "{{ required_roles_install }}"
 
 # Install the required packages
 - name: Install packages
-  package:
-    name: '{{ item }}'
+  ansible.builtin.package:
+    name: "{{ item }}"
     state: present
-  with_items: '{{ required_packages | default([]) }}'
+  with_items: "{{ required_packages | default([]) }}"
