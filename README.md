@@ -95,8 +95,8 @@ The other option is to create a ssh key pair with a password and ```ssh-agent```
 
 To use ssh keypair on a smartcard or HSM you can have a look at the
 
-* [https://stafwag.github.io/blog/blog/2015/11/21/starting-to-protect-my-private-keys-with-smartcard-hsm/](https://stafwag.github.io/blog/blog/2015/11/21/starting-to-protect-my-private-keys-with-smartcard-hsm/)
-* [https://stafwag.github.io/blog/blog/2015/06/16/using-yubikey-neo-as-gpg-smartcard-for-ssh-authentication/](https://stafwag.github.io/blog/blog/2015/06/16/using-yubikey-neo-as-gpg-smartcard-for-ssh-authentication/)
+* [https://blog.wagemakers.be/blog/2015/11/21/starting-to-protect-my-private-keys-with-smartcard-hsm/](https://blog.wagemakers.be/blog/2015/11/21/starting-to-protect-my-private-keys-with-smartcard-hsm/)
+* [https://blog.wagemakers.be/blog/2015/06/16/using-yubikey-neo-as-gpg-smartcard-for-ssh-authentication/](https://blog.wagemakers.be/blog/2015/06/16/using-yubikey-neo-as-gpg-smartcard-for-ssh-authentication/)
 
 and use a ```ssh-agent```.
 

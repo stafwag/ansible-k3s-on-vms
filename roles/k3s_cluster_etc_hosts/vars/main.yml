@@ -1,0 +1,5 @@
+etc_hosts:
+  hosts:
+    - { name: "k3s-master001", ip: "192.168.123.20", state: "present" }
+    - { name: "k3s-master002", ip: "192.168.123.21", state: "present" }
+    - { name: "k3s-master003", ip: "192.168.123.22", state: "present" }
